@@ -551,7 +551,7 @@ class Agent {
         case ACTIONS.op:
           // Normalize the properties submitted
           var op = createClientOp(request, this._src());
-          if (op.seq >= util.MAX_SAFE_INTEGER) {
+          if (op!.seq >= util.MAX_SAFE_INTEGER) {
             return callback(new ShareDBError(
               ERROR_CODE.ERR_CONNECTION_SEQ_INTEGER_OVERFLOW,
               'Connection seq has exceeded the max safe integer, maybe from being open for too long'
@@ -913,7 +913,7 @@ class Agent {
   }
 
   _olderPendingPresenceBroadcasts(presence) {
-    var olderBroadcasts = [];
+    var olderBroadcasts: any[] = [];
     var pendingBroadcasts = this._pendingPresenceBroadcasts;
     for (var i = 0; i < pendingBroadcasts.length; i++) {
       var broadcast = pendingBroadcasts[i];
@@ -1161,7 +1161,7 @@ function getQueryOptions(request) {
 }
 
 function getResultsData(results) {
-  var items = [];
+  var items: any[] = [];
   for (var i = 0; i < results.length; i++) {
     var result = results[i];
     var item = getSnapshotData(result);
